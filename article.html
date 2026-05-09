@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Los muertos ganan — BlogFinanzas por Joan Ferreira">
+<title>Los muertos ganan — BlogFinanzas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/*
+  BLOGFINANZAS — DESIGN SYSTEM
+  DARK SURFACES  → white text only.
+  LIGHT SURFACES → slate text. Red for CTAs. Gold for editorial.
+*/
+:root {
+  --slate:        #1B2A3B;
+  --slate-deep:   #0F1923;
+  --slate-mid:    #243548;
+  --red:          #A63228;
+  --red-hover:    #8a2620;
+  --gold:         #C9A84C;
+  --bg:           #F4F5F7;
+  --surface:      #FFFFFF;
+  --border:       #E2E5EA;
+  --text-primary:   #111827;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+  --on-dark-100:  #FFFFFF;
+  --on-dark-70:   rgba(255,255,255,0.70);
+  --on-dark-45:   rgba(255,255,255,0.45);
+  --on-dark-25:   rgba(255,255,255,0.25);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text-primary);}
+a{text-decoration:none;color:inherit;}
+
+/* LOGO */
+.logo{display:inline-flex;flex-direction:column;align-items:center;border:1.5px solid var(--on-dark-25);padding:5px 13px 4px;border-radius:3px;}
+.logo-text{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--on-dark-100);line-height:1;}
+.logo-rule{height:1px;background:var(--on-dark-25);width:100%;margin:3px 0;}
+.logo-sub{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--on-dark-45);}
+
+/* TOPBAR */
+.topbar{background:var(--slate-deep);color:var(--on-dark-45);font-size:12px;text-align:center;padding:7px 20px;}
+.topbar a{color:var(--gold);font-weight:600;}
+
+/* NAV */
+nav{background:var(--slate);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--on-dark-25);box-shadow:0 2px 20px rgba(0,0,0,0.25);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:12px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--on-dark-70);transition:color 0.2s;}
+.nav-links a:hover{color:var(--on-dark-100);}
+.nav-cta{background:var(--red)!important;color:var(--on-dark-100)!important;padding:8px 18px;border-radius:3px;}
+.nav-toggle{display:none;cursor:pointer;font-size:22px;color:var(--on-dark-70);}
+
+/* READING PROGRESS */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:999;width:0%;transition:width 0.1s;}
+
+/* ARTICLE HERO — dark surface, all text white */
+.art-hero{background:var(--slate);padding:52px 24px 0;position:relative;overflow:hidden;}
+.art-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:380px;height:380px;background:rgba(201,168,76,0.04);border-radius:50%;}
+.art-hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1;}
+
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--on-dark-45);margin-bottom:18px;}
+.breadcrumb a{color:var(--on-dark-70);}
+.breadcrumb a:hover{color:var(--on-dark-100);}
+
+.art-cat{display:inline-block;background:var(--red);color:white;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 13px;border-radius:2px;margin-bottom:18px;}
+
+/* THE TITLE — explicitly white, nothing else */
+.art-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,4vw,44px);
+  font-weight:900;
+  line-height:1.2;
+  color:#FFFFFF;
+  margin-bottom:16px;
+}
+.art-title em{font-style:italic;color:var(--gold);}
+
+.art-sub{font-size:17px;line-height:1.65;color:var(--on-dark-70);font-weight:300;margin-bottom:24px;max-width:640px;}
+.art-meta{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--on-dark-25);}
+.art-av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:2px solid var(--on-dark-25);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:900;color:var(--on-dark-70);flex-shrink:0;}
+.art-av-name{font-size:14px;font-weight:600;color:var(--on-dark-100);}
+.art-av-role{font-size:12px;color:var(--on-dark-45);}
+.art-stats{display:flex;gap:14px;font-size:12px;color:var(--on-dark-45);margin-left:auto;}
+
+/* HERO IMAGE */
+.hero-img{background:linear-gradient(135deg,var(--slate-mid),var(--slate-deep));height:280px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(27,42,59,0.2),rgba(15,25,35,0.6));}
+.hero-img-inner{position:relative;z-index:1;text-align:center;}
+.hero-img-inner p{color:var(--on-dark-45);font-size:12px;margin-top:6px;font-style:italic;}
+
+/* SHARE BAR */
+.share-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 24px;position:sticky;top:68px;z-index:90;}
+.share-bar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.share-title{font-size:13px;font-weight:600;color:var(--text-secondary);max-width:400px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.share-btns{display:flex;gap:8px;}
+.share-btn{font-size:12px;font-weight:600;padding:6px 13px;border-radius:3px;border:1.5px solid var(--border);color:var(--text-secondary);cursor:pointer;background:white;transition:all 0.2s;}
+.share-btn:hover{border-color:var(--slate);color:var(--slate);}
+.share-btn.save{background:var(--red);color:white;border-color:var(--red);}
+
+/* ARTICLE LAYOUT */
+.art-layout{max-width:1200px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:1fr 295px;gap:52px;align-items:start;}
+
+/* ARTICLE BODY — light surface, dark text */
+.art-body{min-width:0;}
+.art-body p{font-size:18px;line-height:1.85;color:var(--text-secondary);margin-bottom:22px;}
+.art-body>p:first-child{font-size:20px;line-height:1.8;color:var(--text-primary);font-weight:300;}
+.art-body h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text-primary);margin:38px 0 14px;line-height:1.3;}
+.art-body strong{color:var(--text-primary);font-weight:600;}
+
+/* Pull quote — light bg, slate text */
+.pullquote{border-left:4px solid var(--gold);padding:18px 26px;margin:34px 0;background:var(--surface);border-radius:0 6px 6px 0;}
+.pullquote p{font-family:'Playfair Display',serif;font-size:21px!important;line-height:1.5!important;color:var(--slate)!important;font-style:italic;font-weight:400!important;margin-bottom:6px!important;}
+.pullquote cite{font-size:13px;color:var(--text-muted);font-style:normal;}
+
+/* Data callout — dark surface, white text */
+.data-box{background:var(--slate);border-radius:8px;padding:26px 28px;margin:34px 0;}
+.data-box-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.data-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.data-row:last-child{border-bottom:none;}
+.data-lbl{font-size:14px;color:var(--on-dark-70);}
+.data-val{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--on-dark-100);}
+.data-val.neg{color:#f09595;}
+.data-val.pos{color:var(--gold);}
+
+/* Takeaways — light gold tint */
+.takeaways{background:#fdf8ee;border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:22px 26px;margin:34px 0;}
+.takeaways-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.tk-item{display:flex;gap:12px;margin-bottom:11px;font-size:15px;line-height:1.6;color:var(--text-secondary);}
+.tk-item:last-child{margin-bottom:0;}
+.tk-num{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--gold);min-width:18px;line-height:1.4;}
+
+/* CTA — dark surface */
+.art-cta{background:var(--slate);border-radius:8px;padding:26px 28px;margin:38px 0;}
+.art-cta h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--on-dark-100);margin-bottom:7px;}
+.art-cta p{font-size:15px;color:var(--on-dark-70);margin-bottom:14px;line-height:1.6;}
+.art-cta a{display:inline-block;background:var(--red);color:white;padding:10px 20px;border-radius:3px;font-size:14px;font-weight:600;transition:background 0.2s;}
+.art-cta a:hover{background:var(--red-hover);}
+
+/* Tags */
+.art-tags{margin:28px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.tag-lbl{font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.tag{font-size:12px;padding:4px 13px;border-radius:100px;border:1.5px solid var(--border);color:var(--text-secondary);transition:all 0.2s;}
+.tag:hover{background:var(--slate);border-color:var(--slate);color:white;}
+
+/* Author box — light surface */
+.author-box{border:1px solid var(--border);border-radius:8px;padding:22px;margin:36px 0;display:flex;gap:18px;background:var(--surface);}
+.author-av{width:64px;height:64px;border-radius:50%;background:var(--slate);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--on-dark-70);flex-shrink:0;}
+.author-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--slate);margin-bottom:2px;}
+.author-role{font-size:11px;color:var(--text-muted);margin-bottom:9px;}
+.author-bio{font-size:14px;line-height:1.65;color:var(--text-secondary);margin-bottom:12px;}
+.author-link{font-size:12px;padding:4px 12px;border-radius:100px;border:1.5px solid var(--slate);color:var(--slate);font-weight:600;margin-right:6px;transition:all 0.2s;}
+.author-link:hover{background:var(--slate);color:white;}
+
+/* Comments */
+.comments{margin-top:36px;}
+.comments h2{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--text-primary);margin-bottom:22px;}
+.c-form{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:22px;margin-bottom:28px;}
+.c-form h4{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:14px;}
+.c-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.c-input{width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:3px;font-size:14px;font-family:inherit;color:var(--text-primary);transition:border-color 0.2s;}
+.c-input:focus{outline:none;border-color:var(--slate);}
+textarea.c-input{resize:vertical;min-height:90px;margin-bottom:10px;}
+.c-submit{background:var(--slate);color:white;border:none;padding:10px 22px;border-radius:3px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 0.2s;}
+.c-submit:hover{background:var(--slate-mid);}
+.comment{display:flex;gap:12px;margin-bottom:22px;}
+.c-av{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--slate);flex-shrink:0;}
+.c-author{font-size:14px;font-weight:600;color:var(--text-primary);}
+.c-date{font-size:12px;color:var(--text-muted);margin-left:8px;}
+.c-text{font-size:15px;line-height:1.65;color:var(--text-secondary);margin-top:5px;}
+.c-reply{font-size:12px;color:var(--gold);cursor:pointer;font-weight:600;margin-top:5px;display:inline-block;}
+
+/* SIDEBAR */
+.art-sidebar{display:flex;flex-direction:column;gap:22px;position:sticky;top:110px;}
+.s-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.s-card-head{background:var(--slate);color:var(--on-dark-100);padding:11px 16px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-bottom:2px solid var(--gold);}
+.s-card-body{padding:16px;}
+.joan-mini{display:flex;gap:11px;}
+.j-av{width:44px;height:44px;border-radius:50%;background:var(--slate);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:900;color:var(--on-dark-70);flex-shrink:0;}
+.j-name{font-size:14px;font-weight:700;color:var(--slate);margin-bottom:2px;}
+.j-bio{font-size:12px;line-height:1.55;color:var(--text-secondary);margin-bottom:9px;}
+.j-link{font-size:12px;color:var(--gold);font-weight:600;border-bottom:1.5px solid var(--gold);padding-bottom:1px;}
+.nl-form{display:flex;flex-direction:column;gap:8px;}
+.nl-form input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;color:var(--text-primary);}
+.nl-form input:focus{outline:none;border-color:var(--slate);}
+.nl-form button{width:100%;background:var(--red);color:white;border:none;padding:9px;border-radius:3px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+.nl-note{font-size:11px;color:var(--text-muted);text-align:center;margin-top:3px;}
+.rel-item{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);transition:opacity 0.2s;}
+.rel-item:last-child{border-bottom:none;padding-bottom:0;}
+.rel-item:hover{opacity:0.7;}
+.rel-img{width:50px;height:50px;border-radius:4px;background:linear-gradient(135deg,var(--slate),var(--slate-deep));display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.rel-title{font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.4;margin-bottom:3px;}
+.rel-meta{font-size:11px;color:var(--text-muted);}
+
+/* FOOTER */
+footer{background:#07111c;color:var(--on-dark-45);padding:40px 24px 20px;margin-top:56px;}
+.ft-inner{max-width:1200px;margin:0 auto;}
+.ft-logo{display:inline-flex;flex-direction:column;align-items:flex-start;border:1.5px solid rgba(255,255,255,0.12);padding:4px 11px 3px;border-radius:3px;margin-bottom:10px;}
+.ft-logo-text{font-family:'Playfair Display',serif;font-size:14px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--on-dark-100);line-height:1;}
+.ft-logo-rule{height:1px;background:rgba(255,255,255,0.12);width:100%;margin:3px 0 2px;}
+.ft-logo-sub{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--on-dark-25);}
+.ft-nav{display:flex;gap:18px;margin-bottom:18px;flex-wrap:wrap;}
+.ft-nav a{font-size:13px;color:var(--on-dark-45);transition:color 0.2s;}
+.ft-nav a:hover{color:var(--on-dark-100);}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.06);}
+.ft-bottom a{color:var(--on-dark-25);}
+.ft-bottom a:hover{color:var(--on-dark-100);}
+
+@media(max-width:768px){
+  .nav-links{display:none;} .nav-toggle{display:block;}
+  .art-layout{grid-template-columns:1fr;}
+  .art-sidebar{position:static;}
+  .c-row{grid-template-columns:1fr;}
+  .share-title{display:none;}
+  .author-box{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="topbar">📬 Newsletter semanal — <a href="#">Suscríbete gratis →</a></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-text">BlogFinanzas</span>
+      <div class="logo-rule"></div>
+      <span class="logo-sub">Finanzas para latinos · Est. 2008</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Ahorros</a></li><li><a href="#">Inversiones</a></li>
+      <li><a href="#">Crédito</a></li><li><a href="#">Negocios</a></li><li><a href="#">Retiro</a></li>
+      <li><a href="#" class="nav-cta">Coaching</a></li>
+    </ul>
+    <div class="nav-toggle">☰</div>
+  </div>
+</nav>
+
+<div class="art-hero">
+  <div class="art-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a><span>›</span>
+      <a href="#">Inversiones</a><span>›</span>
+      <span>Los muertos ganan</span>
+    </div>
+    <span class="art-cat">Inversiones · Behavioral Finance</span>
+    <h1 class="art-title">Los muertos ganan: lo que una conversación con un cliente me enseñó sobre el <em>miedo</em>, el mercado y el arte de soltar</h1>
+    <p class="art-sub">Cuando tienes razón sobre la economía pero te equivocas en el mercado — y lo que esa distinción te cuesta en silencio.</p>
+    <div class="art-meta">
+      <div class="art-av" style="overflow:hidden;padding:0;"><img src="joan-photo.jpg" alt="Joan Ferreira" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+      <div><div class="art-av-name">Joan Ferreira</div><div class="art-av-role">MBA · Private Equity · Educador financiero</div></div>
+      <div class="art-stats"><span>⏱ 18 min lectura</span><span>· Mayo 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="hero-img">
+  <div class="hero-img-inner"><div>📈</div><p>Imagen del artículo</p></div>
+</div>
+
+<div class="share-bar">
+  <div class="share-bar-inner">
+    <div class="share-title">Los muertos ganan — Joan Ferreira</div>
+    <div class="share-btns">
+      <a href="#" class="share-btn">Twitter</a>
+      <a href="#" class="share-btn">LinkedIn</a>
+      <a href="#" class="share-btn">WhatsApp</a>
+      <a href="#" class="share-btn save">Guardar</a>
+    </div>
+  </div>
+</div>
+
+<div class="art-layout">
+  <article class="art-body" id="art-content">
+    <p>Hace unas semanas, tuve una de las conversaciones más honestas de mi carrera como financial coach. No fue en una sala de conferencias. No fue frente a una pantalla llena de gráficas y proyecciones. Fue una conversación larga, incómoda, a veces frustrante — de esas que no terminan con un cliente firmando un documento, sino con un cliente mirándose al espejo.</p>
+    <p>El cliente — llamémoslo Marco — tiene alrededor de 40 años. Tiene casi $400,000 en dos cuentas de retiro 401(k). Trabaja en el mundo corporativo. Entiende los mercados mejor que el 99% de los inversionistas individuales. Y desde agosto del año pasado, tiene el 90% de su dinero en bonos. No porque no sepa lo que está haciendo. Sino precisamente porque sí lo sabe.</p>
+
+    <h2>El problema no era el mercado. Era el espejo.</h2>
+    <p>Cuando Marco llegó a mí, la conversación comenzó donde siempre comienza con clientes sofisticados: con datos. Me habló de la economía K-shaped, de la burbuja de la inteligencia artificial, de la guerra en el Medio Oriente, del estrecho de Ormuz. Cada punto era legítimo. Cada argumento tenía sustancia. Pero había algo más debajo de todo eso.</p>
+
+    <div class="pullquote">
+      <p>«No me gusta hacia dónde va esta nación. Y eso me hace no querer tener mi dinero ahí.»</p>
+      <cite>— Marco, cliente de coaching financiero</cite>
+    </div>
+
+    <p>Marco llegó a este país siendo un adolescente. Su familia no trajo riqueza. Trajo resiliencia. Construyó $400,000 dólar a dólar, decisión a decisión, durante más de una década. Y en agosto, algo cambió. No en el mercado. En él.</p>
+
+    <h2>La brecha entre saber y hacer</h2>
+    <p>En educación de adultos existe un principio fundamental: los adultos no aprenden bien cuando se les dice qué hacer. Aprenden cuando se les ayuda a descubrir lo que ya saben. Paulo Freire lo llamaba educación dialógica — el proceso de aprendizaje a través del diálogo, no de la transmisión.</p>
+    <p>Daniel Kahneman pasó su carrera documentando exactamente esto: somos criaturas que tomamos decisiones financieras con el sistema emocional primero y racionalizamos después. El miedo a perder es casi el doble de poderoso psicológicamente que el placer de ganar.</p>
+
+    <h2>El costo del miedo tiene un número</h2>
+    <div class="data-box">
+      <div class="data-box-label">📊 El portafolio de Marco — realidad vs potencial</div>
+      <div class="data-row"><span class="data-lbl">Total en ambas cuentas</span><span class="data-val">$396,863</span></div>
+      <div class="data-row"><span class="data-lbl">Porcentaje en renta variable</span><span class="data-val neg">~5%</span></div>
+      <div class="data-row"><span class="data-lbl">Rendimiento real del mercado (YTD)</span><span class="data-val neg">$3,446</span></div>
+      <div class="data-row"><span class="data-lbl">S&P 500 desde agosto</span><span class="data-val pos">+17–18%</span></div>
+      <div class="data-row"><span class="data-lbl">Costo del miedo (ganancias no realizadas)</span><span class="data-val neg">~$60,000–70,000</span></div>
+    </div>
+
+    <div class="pullquote">
+      <p>«Las pérdidas de inacción son invisibles. Las pérdidas de acción son viscerales. Pero ambas son pérdidas.»</p>
+      <cite>— Joan Ferreira</cite>
+    </div>
+
+    <h2>Cuando el cliente tiene razón</h2>
+    <p>Aquí está la parte que muchos coaches no quieren admitir: Marco tenía razón en muchas cosas. La economía K-shaped es real. La concentración del S&P 500 en 7-8 empresas tecnológicas es un riesgo estructural genuino. Marco no estaba paranoico. Estaba prestando atención.</p>
+    <p>Pero hay una diferencia crucial entre tener razón sobre la economía y tener razón sobre el mercado. Son dos animales completamente distintos.</p>
+
+    <div class="pullquote">
+      <p>«Estar bien sobre el diagnóstico y mal sobre el tiempo es funcionalmente lo mismo que simplemente estar equivocado.»</p>
+      <cite>— Joan Ferreira a Marco</cite>
+    </div>
+
+    <p>Y aquí fue donde Marco dijo algo que me detuvo en seco: <strong>«O sea… tener razón no significa nada en el mercado.»</strong> Exactamente. Esa es la lección más difícil de la inversión. Y él llegó solo.</p>
+
+    <h2>Los muertos ganan</h2>
+    <div class="pullquote">
+      <p>«Le contaría sobre los muertos y las viudas.»</p>
+      <cite>— Marco</cite>
+    </div>
+    <p>Fidelity realizó en algún momento un análisis interno de cuáles eran sus cuentas con mejor rendimiento. Los resultados fueron incómodos para la industria: las mejores cuentas eran de personas que se habían <strong>olvidado de que tenían una</strong>. Personas fallecidas. Personas que nunca iniciaron sesión. La estrategia ganadora de la inversión a largo plazo no requiere genialidad. Requiere inacción disciplinada.</p>
+
+    <h2>Lo que esta historia le enseña a cualquier inversor</h2>
+    <div class="takeaways">
+      <div class="takeaways-label">✦ Puntos clave</div>
+      <div class="tk-item"><span class="tk-num">1</span><span>Tu análisis puede ser correcto y tu decisión puede ser equivocada. El mercado no premia el tener razón. Premia el estar adentro.</span></div>
+      <div class="tk-item"><span class="tk-num">2</span><span>El costo de oportunidad no duele, pero es real. Cada año en bonos cuando deberías estar en renta variable es una pérdida silenciosa pero real.</span></div>
+      <div class="tk-item"><span class="tk-num">3</span><span>Tu relación con el dinero tiene historia. Si construiste tu riqueza desde cero, tu aversión al riesgo no es solo matemática — es emocional, cultural, personal.</span></div>
+      <div class="tk-item"><span class="tk-num">4</span><span>La estrategia no tiene que ser perfecta. Tiene que ser sostenible. El 60/40 que puedes mantener supera al 100% acciones del que te bajas cuando cae 20%.</span></div>
+      <div class="tk-item"><span class="tk-num">5</span><span>Conviértete en muerto. Haz tu asignación. Automatiza. Cierra la app. El tiempo en el mercado siempre ha ganado. Sin excepción.</span></div>
+    </div>
+
+    <div class="art-cta">
+      <h3>¿Te identificas con la historia de Marco?</h3>
+      <p>¿Has estado fuera del mercado por miedo y no sabes cuándo volver? ¿Tienes más conocimiento financiero que el promedio pero aun así te cuesta actuar? Escríbeme.</p>
+      <a href="#">Agendar sesión de coaching →</a>
+    </div>
+
+    <div class="art-tags">
+      <span class="tag-lbl">Temas:</span>
+      <a href="#" class="tag">Inversiones</a>
+      <a href="#" class="tag">Behavioral Finance</a>
+      <a href="#" class="tag">401k</a>
+      <a href="#" class="tag">Miedo al mercado</a>
+      <a href="#" class="tag">Coaching</a>
+      <a href="#" class="tag">Inmigrantes</a>
+    </div>
+
+    <div class="author-box">
+      <div class="author-av" style="overflow:hidden;padding:0;"><img src="joan-photo.jpg" alt="Joan Ferreira" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+      <div>
+        <div class="author-name">Joan Ferreira</div>
+        <div class="author-role">MBA · Private Equity · Fundador de BlogFinanzas</div>
+        <p class="author-bio">Inmigrante dominicano. Llegué a los 13 años. Hoy trabajo en Private Equity y llevo casi 20 años enseñando finanzas a nuestra comunidad. Yo lo hice. Tú también puedes.</p>
+        <a href="#" class="author-link">Sobre mí</a>
+        <a href="#" class="author-link">Coaching</a>
+        <a href="#" class="author-link">Conferencias</a>
+      </div>
+    </div>
+
+    <div class="comments">
+      <h2>Comentarios <span style="font-size:14px;font-weight:400;color:var(--text-muted);font-family:'Source Sans 3',sans-serif;">(12)</span></h2>
+      <div class="c-form">
+        <h4>Deja tu comentario</h4>
+        <div class="c-row">
+          <input type="text" class="c-input" placeholder="Tu nombre">
+          <input type="email" class="c-input" placeholder="Tu correo (no se publica)">
+        </div>
+        <textarea class="c-input" placeholder="¿Te identificas con Marco? ¿Qué piensas?"></textarea>
+        <button class="c-submit">Publicar comentario</button>
+      </div>
+      <div class="comment">
+        <div class="c-av">MR</div>
+        <div><div><span class="c-author">María R.</span><span class="c-date">hace 2 días</span></div><p class="c-text">Joan, me identifico 100% con Marco. Llevo dos años con el 80% en bonos exactamente por las mismas razones. Gracias por ser tan honesto.</p><span class="c-reply">↩ Responder</span></div>
+      </div>
+      <div class="comment">
+        <div class="c-av">CA</div>
+        <div><div><span class="c-author">Carlos A.</span><span class="c-date">hace 3 días</span></div><p class="c-text">La parte de los muertos y las viudas de Fidelity — nunca la había entendido tan bien como en este contexto. Brillante.</p><span class="c-reply">↩ Responder</span></div>
+      </div>
+    </div>
+  </article>
+
+  <aside class="art-sidebar">
+    <div class="s-card">
+      <div class="s-card-head">✦ Sobre el autor</div>
+      <div class="s-card-body">
+        <div class="joan-mini">
+          <div class="j-av" style="overflow:hidden;padding:0;"><img src="joan-photo.jpg" alt="Joan Ferreira" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+          <div>
+            <div class="j-name">Joan Ferreira</div>
+            <p class="j-bio">Inmigrante dominicano. MBA. Private Equity. Fundador de BlogFinanzas desde 2008.</p>
+            <a href="#" class="j-link">Leer más →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-card-head">📬 Newsletter semanal</div>
+      <div class="s-card-body">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:11px;line-height:1.6;">Finanzas sin filtro, directo a tu correo. Sin spam.</p>
+        <div class="nl-form">
+          <input type="email" placeholder="tu@correo.com">
+          <button>Suscribirme gratis</button>
+        </div>
+        <p class="nl-note">+5,000 suscriptores</p>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-card-head">📖 Artículos relacionados</div>
+      <div class="s-card-body">
+        <a href="#" class="rel-item"><div class="rel-img">💳</div><div><div class="rel-title">Cómo construir crédito desde cero siendo inmigrante</div><div class="rel-meta">12 min · Crédito</div></div></a>
+        <a href="#" class="rel-item"><div class="rel-img">🏦</div><div><div class="rel-title">401k vs Roth IRA: la guía para latinos</div><div class="rel-meta">8 min · Retiro</div></div></a>
+        <a href="#" class="rel-item"><div class="rel-img">📊</div><div><div class="rel-title">De cero a millonario: estrategias silenciosas</div><div class="rel-meta">7 min · Inversiones</div></div></a>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-card-head">🎯 Trabaja con Joan</div>
+      <div class="s-card-body">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;line-height:1.6;">¿Eres como Marco? Sesiones personalizadas de coaching financiero.</p>
+        <a href="#" style="display:block;background:var(--red);color:white;text-align:center;padding:10px;border-radius:3px;font-size:14px;font-weight:600;">Agendar sesión →</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="ft-inner">
+    <a href="index.html" class="ft-logo">
+      <span class="ft-logo-text">BlogFinanzas</span>
+      <div class="ft-logo-rule"></div>
+      <span class="ft-logo-sub">Finanzas para latinos · Est. 2008</span>
+    </a>
+    <div class="ft-nav">
+      <a href="#">Inicio</a><a href="#">Inversiones</a><a href="#">Ahorros</a>
+      <a href="#">Coaching</a><a href="#">Sobre mí</a><a href="#">Contacto</a><a href="#">Privacidad</a>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 BlogFinanzas · Joan Ferreira</span>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const a=document.getElementById('art-content');
+  const pct=Math.min(100,Math.max(0,(-a.getBoundingClientRect().top/a.offsetHeight)*100));
+  document.getElementById('progress').style.width=pct+'%';
+});
+document.querySelector('.nav-toggle').addEventListener('click',()=>{
+  const l=document.querySelector('.nav-links');
+  const open=l.style.display==='flex';
+  l.style.cssText=open?'':'display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#1B2A3B;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,0.1);box-shadow:0 8px 20px rgba(0,0,0,0.3);z-index:99;';
+});
+</script>
+</body>
+</html>

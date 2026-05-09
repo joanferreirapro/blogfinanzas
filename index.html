@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BlogFinanzas — Finanzas personales para la comunidad latina en EE.UU. Por Joan Ferreira.">
+<title>BlogFinanzas — Por Joan Ferreira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/*
+  BLOGFINANZAS — DESIGN SYSTEM
+  ─────────────────────────────
+  DARK SURFACES  → white text only. No red, no gold on dark.
+  LIGHT SURFACES → slate text. Red for CTAs/actions. Gold for editorial accents.
+  RULE: if background is dark, text is white. Always.
+*/
+
+:root {
+  /* Brand */
+  --slate:        #1B2A3B;   /* primary dark — nav, hero, footer */
+  --slate-deep:   #0F1923;   /* deeper — footer bg, topbar */
+  --slate-mid:    #243548;   /* hover states on dark */
+
+  /* Accents — light surfaces only */
+  --red:          #A63228;   /* CTAs, buttons, category tags, alerts */
+  --red-hover:    #8a2620;
+  --gold:         #C9A84C;   /* editorial — numbers, borders, dividers */
+  --gold-muted:   #a88630;
+
+  /* Neutrals */
+  --bg:           #F4F5F7;   /* page background */
+  --surface:      #FFFFFF;   /* cards, sidebar */
+  --border:       #E2E5EA;
+  --border-dark:  #CBD1DA;
+
+  /* Text — light surfaces */
+  --text-primary:   #111827;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+
+  /* Text — dark surfaces (always white family) */
+  --on-dark-100:  #FFFFFF;
+  --on-dark-70:   rgba(255,255,255,0.70);
+  --on-dark-45:   rgba(255,255,255,0.45);
+  --on-dark-25:   rgba(255,255,255,0.25);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(--text-primary); font-size:16px; line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+img { display:block; max-width:100%; }
+
+/* ── STAMP LOGO ── */
+.logo {
+  display:inline-flex; flex-direction:column; align-items:center;
+  border:1.5px solid var(--on-dark-25);
+  padding:5px 13px 4px; border-radius:3px;
+}
+.logo-text {
+  font-family:'Playfair Display',serif;
+  font-size:17px; font-weight:900;
+  letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--on-dark-100); line-height:1;
+}
+.logo-rule { height:1px; background:var(--on-dark-25); width:100%; margin:3px 0; }
+.logo-sub {
+  font-size:7px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--on-dark-45);
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background:var(--slate-deep);
+  color:var(--on-dark-45);
+  font-size:12px; text-align:center; padding:7px 20px; letter-spacing:0.3px;
+}
+.topbar a { color:var(--gold); font-weight:600; }
+.topbar a:hover { color:#e0bc6a; }
+
+/* ── NAV ── */
+nav {
+  background:var(--slate);
+  position:sticky; top:0; z-index:100;
+  border-bottom:1px solid var(--on-dark-25);
+  box-shadow:0 2px 20px rgba(0,0,0,0.25);
+}
+.nav-inner {
+  max-width:1200px; margin:0 auto;
+  padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  height:68px;
+}
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a {
+  font-size:12px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase;
+  color:var(--on-dark-70); transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--on-dark-100); }
+.nav-cta {
+  background:var(--red) !important; color:var(--on-dark-100) !important;
+  padding:8px 18px; border-radius:3px;
+}
+.nav-cta:hover { background:var(--red-hover) !important; }
+.nav-toggle { display:none; cursor:pointer; font-size:22px; color:var(--on-dark-70); }
+
+/* ── HERO ── */
+.hero { background:var(--slate); position:relative; overflow:hidden; }
+.hero::before {
+  content:''; position:absolute; top:-100px; right:-100px;
+  width:450px; height:450px;
+  background:rgba(201,168,76,0.04); border-radius:50%;
+}
+.hero-inner {
+  max-width:1200px; margin:0 auto;
+  padding:72px 24px 64px;
+  display:grid; grid-template-columns:1fr 340px; gap:52px;
+  align-items:center; position:relative; z-index:1;
+}
+.hero-eyebrow {
+  display:flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:18px;
+}
+.hero-eyebrow::before {
+  content:''; display:block; width:24px; height:2px; background:var(--gold);
+}
+.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,3.5vw,46px); font-weight:900; line-height:1.15;
+  color:var(--on-dark-100); margin-bottom:18px;
+}
+.hero-title em { font-style:italic; color:var(--gold); }
+.hero-excerpt {
+  font-size:16px; line-height:1.75;
+  color:var(--on-dark-70); font-weight:300; margin-bottom:24px;
+}
+.hero-meta {
+  display:flex; align-items:center; gap:10px;
+  font-size:13px; color:var(--on-dark-45); margin-bottom:28px;
+}
+.hero-meta .dot { color:var(--gold); }
+
+/* Buttons */
+.btn-red {
+  display:inline-block; background:var(--red); color:var(--on-dark-100);
+  padding:12px 24px; border-radius:3px;
+  font-size:14px; font-weight:600; letter-spacing:0.3px;
+  transition:background 0.2s, transform 0.15s;
+}
+.btn-red:hover { background:var(--red-hover); transform:translateY(-1px); }
+.btn-outline {
+  display:inline-block;
+  border:1.5px solid var(--on-dark-25); color:var(--on-dark-70);
+  padding:11px 20px; border-radius:3px;
+  font-size:14px; font-weight:600; margin-left:10px;
+  transition:border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color:var(--on-dark-70); color:var(--on-dark-100); }
+
+/* Hero sidebar */
+.hero-sidebar { display:flex; flex-direction:column; gap:1px; }
+.hero-sidebar-item {
+  background:rgba(255,255,255,0.04);
+  border-left:3px solid transparent;
+  padding:14px 16px; cursor:pointer;
+  transition:background 0.2s, border-color 0.2s;
+  display:block;
+}
+.hero-sidebar-item:first-child {
+  border-radius:6px 6px 0 0;
+  border-left-color:var(--gold);
+  background:rgba(255,255,255,0.07);
+}
+.hero-sidebar-item:last-child { border-radius:0 0 6px 6px; }
+.hero-sidebar-item:hover { background:rgba(255,255,255,0.09); border-left-color:var(--gold); }
+.s-tag {
+  font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:5px;
+}
+.s-title {
+  font-family:'Playfair Display',serif; font-size:13px; line-height:1.4;
+  color:var(--on-dark-70);
+}
+.s-meta { font-size:11px; color:var(--on-dark-45); margin-top:5px; }
+
+/* ── TICKER ── */
+.ticker {
+  background:var(--slate-deep);
+  color:var(--on-dark-45); padding:9px 0; overflow:hidden;
+  font-size:12px; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.ticker-inner { display:flex; gap:48px; animation:ticker 30s linear infinite; white-space:nowrap; }
+.t-label { color:var(--gold); font-weight:600; margin-right:4px; }
+@keyframes ticker { 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+
+/* ── MAIN LAYOUT ── */
+.main {
+  max-width:1200px; margin:0 auto;
+  padding:48px 24px;
+  display:grid; grid-template-columns:1fr 310px; gap:44px;
+}
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gold);
+  display:flex; align-items:center; gap:12px; margin-bottom:22px;
+}
+.sec-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── CATEGORY PILLS ── */
+.cats { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+.cat {
+  font-size:12px; font-weight:600; padding:6px 16px;
+  border-radius:100px; border:1.5px solid var(--border);
+  color:var(--text-secondary); cursor:pointer;
+  transition:all 0.2s;
+}
+.cat:hover, .cat.active { background:var(--slate); border-color:var(--slate); color:white; }
+
+/* ── ARTICLE CARDS ── */
+.articles-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:32px; }
+.card {
+  background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  overflow:hidden; display:block; color:inherit;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(27,42,59,0.1); }
+.card.featured { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; }
+.card-img {
+  height:180px; display:flex; align-items:center; justify-content:center;
+  font-size:44px; position:relative; overflow:hidden;
+}
+.card.featured .card-img { height:100%; min-height:240px; }
+.card-img::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.3));
+}
+.ci-1 { background:linear-gradient(135deg,#1B2A3B,#0F1923); }
+.ci-2 { background:linear-gradient(135deg,#243548,#1B2A3B); }
+.ci-3 { background:linear-gradient(135deg,#2d4460,#1B2A3B); }
+.ci-4 { background:linear-gradient(135deg,#1B2A3B,#243548); }
+.ci-5 { background:linear-gradient(135deg,#0F1923,#1B2A3B); }
+.card-body { padding:20px; }
+.card.featured .card-body { padding:28px; display:flex; flex-direction:column; justify-content:center; }
+.card-tag {
+  font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--red); margin-bottom:8px;
+}
+.card-title {
+  font-family:'Playfair Display',serif; font-size:17px; font-weight:700;
+  line-height:1.35; color:var(--text-primary); margin-bottom:10px;
+}
+.card.featured .card-title { font-size:23px; }
+.card-excerpt {
+  font-size:14px; line-height:1.65; color:var(--text-secondary); margin-bottom:10px;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.card-meta { font-size:12px; color:var(--text-muted); display:flex; gap:6px; align-items:center; }
+.card-meta .author { color:var(--slate); font-weight:600; }
+.read-more {
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:13px; font-weight:600; color:var(--slate);
+  border-bottom:1.5px solid var(--gold); padding-bottom:1px;
+  margin-top:12px;
+}
+
+/* ── SIDEBAR ── */
+.sidebar { display:flex; flex-direction:column; gap:24px; }
+.s-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.s-card-head {
+  background:var(--slate); color:var(--on-dark-100);
+  padding:11px 16px;
+  font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  border-bottom:2px solid var(--gold);
+}
+.s-card-body { padding:16px; }
+
+/* Joan card */
+.joan-banner {
+  height:68px;
+  background:linear-gradient(135deg,var(--slate),var(--slate-deep));
+}
+.joan-body { padding:0 16px 16px; }
+.joan-av {
+  width:60px; height:60px; border-radius:50%;
+  background:var(--slate); border:3px solid var(--surface);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:18px; font-weight:900;
+  color:var(--on-dark-70);
+  margin-top:-30px; margin-bottom:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.joan-name { font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:var(--slate); margin-bottom:2px; }
+.joan-role { font-size:11px; color:var(--text-muted); margin-bottom:9px; }
+.joan-bio { font-size:13px; line-height:1.65; color:var(--text-secondary); margin-bottom:12px; }
+.joan-links { display:flex; flex-wrap:wrap; gap:6px; }
+.joan-link {
+  font-size:11px; padding:4px 12px; border-radius:100px;
+  border:1.5px solid var(--slate); color:var(--slate);
+  font-weight:600; transition:all 0.2s;
+}
+.joan-link:hover { background:var(--slate); color:white; }
+
+/* Newsletter */
+.nl-form { display:flex; flex-direction:column; gap:9px; }
+.nl-form input {
+  width:100%; padding:9px 13px;
+  border:1.5px solid var(--border); border-radius:3px;
+  font-size:13px; font-family:inherit;
+  transition:border-color 0.2s; color:var(--text-primary);
+}
+.nl-form input:focus { outline:none; border-color:var(--slate); }
+.nl-form button {
+  width:100%; background:var(--red); color:white;
+  border:none; padding:10px; border-radius:3px;
+  font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;
+  transition:background 0.2s;
+}
+.nl-form button:hover { background:var(--red-hover); }
+.nl-note { font-size:11px; color:var(--text-muted); text-align:center; margin-top:4px; }
+
+/* Services sidebar */
+.srv-item {
+  display:flex; align-items:flex-start; gap:11px;
+  padding:11px 0; border-bottom:1px solid var(--border);
+  transition:opacity 0.2s;
+}
+.srv-item:last-child { border-bottom:none; padding-bottom:0; }
+.srv-item:hover { opacity:0.7; }
+.srv-ico {
+  width:32px; height:32px; border-radius:5px;
+  background:var(--bg); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; flex-shrink:0;
+}
+.srv-title { font-size:13px; font-weight:600; color:var(--text-primary); margin-bottom:1px; }
+.srv-desc { font-size:11px; color:var(--text-muted); line-height:1.4; }
+.srv-arrow { color:var(--gold); margin-left:auto; align-self:center; font-size:14px; }
+
+/* Popular */
+.pop-item {
+  display:flex; gap:12px; padding:11px 0;
+  border-bottom:1px solid var(--border); transition:opacity 0.2s;
+}
+.pop-item:last-child { border-bottom:none; padding-bottom:0; }
+.pop-item:hover { opacity:0.7; }
+.pop-num {
+  font-family:'Playfair Display',serif; font-size:20px; font-weight:900;
+  color:var(--gold); line-height:1; min-width:22px;
+}
+.pop-title { font-size:13px; font-weight:600; color:var(--text-primary); line-height:1.4; margin-bottom:3px; }
+.pop-meta { font-size:11px; color:var(--text-muted); }
+
+/* ── SERVICES STRIP ── */
+.srv-strip { background:var(--slate); padding:60px 24px; }
+.srv-strip-inner { max-width:1200px; margin:0 auto; }
+.srv-header { text-align:center; margin-bottom:40px; }
+.srv-eyebrow {
+  font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:10px;
+}
+.srv-h2 {
+  font-family:'Playfair Display',serif; font-size:34px; font-weight:900;
+  color:var(--on-dark-100); margin-bottom:8px;
+}
+.srv-sub { font-size:16px; color:var(--on-dark-45); font-weight:300; }
+.srv-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; }
+.srv-card {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px; padding:26px 22px; text-align:center;
+  transition:background 0.2s, transform 0.2s; display:block;
+}
+.srv-card:hover { background:rgba(255,255,255,0.09); transform:translateY(-3px); }
+.srv-card-ico { font-size:36px; margin-bottom:14px; }
+.srv-card-title {
+  font-family:'Playfair Display',serif; font-size:19px; font-weight:700;
+  color:var(--on-dark-100); margin-bottom:8px;
+}
+.srv-card-desc { font-size:14px; color:var(--on-dark-45); line-height:1.65; margin-bottom:18px; }
+.srv-card-btn {
+  display:inline-block;
+  border:1.5px solid rgba(255,255,255,0.25); color:var(--on-dark-70);
+  padding:8px 16px; border-radius:3px; font-size:13px; font-weight:600;
+  transition:all 0.2s;
+}
+.srv-card:hover .srv-card-btn { background:var(--red); border-color:var(--red); color:white; }
+
+/* ── NEWSLETTER FULL ── */
+.nl-strip { background:var(--slate-deep); padding:60px 24px; text-align:center; }
+.nl-strip-inner { max-width:520px; margin:0 auto; }
+.nl-strip h2 {
+  font-family:'Playfair Display',serif; font-size:32px; font-weight:900;
+  color:var(--on-dark-100); margin-bottom:8px;
+}
+.nl-strip p { font-size:16px; color:var(--on-dark-45); margin-bottom:26px; font-weight:300; line-height:1.7; }
+.nl-strip-form { display:flex; gap:10px; max-width:400px; margin:0 auto; }
+.nl-strip-form input {
+  flex:1; padding:12px 16px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.07);
+  border-radius:3px; font-size:14px; font-family:inherit; color:white;
+}
+.nl-strip-form input::placeholder { color:var(--on-dark-45); }
+.nl-strip-form input:focus { outline:none; border-color:var(--gold); }
+.nl-strip-form button {
+  background:var(--red); color:white; border:none;
+  padding:12px 20px; border-radius:3px;
+  font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;
+  white-space:nowrap; transition:background 0.2s;
+}
+.nl-strip-form button:hover { background:var(--red-hover); }
+.nl-note2 { font-size:11px; color:var(--on-dark-25); margin-top:10px; }
+
+/* ── FOOTER ── */
+footer { background:#07111c; color:var(--on-dark-45); padding:44px 24px 22px; }
+.ft-inner { max-width:1200px; margin:0 auto; }
+.ft-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:36px; margin-bottom:32px; }
+.ft-logo {
+  display:inline-flex; flex-direction:column; align-items:flex-start;
+  border:1.5px solid rgba(255,255,255,0.12);
+  padding:5px 12px 4px; border-radius:3px; margin-bottom:12px;
+}
+.ft-logo-text {
+  font-family:'Playfair Display',serif; font-size:15px; font-weight:900;
+  letter-spacing:1.5px; text-transform:uppercase; color:var(--on-dark-100); line-height:1;
+}
+.ft-logo-rule { height:1px; background:rgba(255,255,255,0.12); width:100%; margin:3px 0 2px; }
+.ft-logo-sub { font-size:7px; letter-spacing:2px; text-transform:uppercase; color:var(--on-dark-25); }
+.ft-about { font-size:13px; line-height:1.7; margin-bottom:14px; }
+.ft-social { display:flex; gap:7px; }
+.ft-social a {
+  width:30px; height:30px; border:1px solid rgba(255,255,255,0.1); border-radius:3px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--on-dark-45); font-size:12px; transition:all 0.2s;
+}
+.ft-social a:hover { border-color:var(--gold); color:var(--gold); }
+.ft-col h4 {
+  font-size:10px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--on-dark-70); margin-bottom:12px;
+}
+.ft-col ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.ft-col a { font-size:13px; color:var(--on-dark-45); transition:color 0.2s; }
+.ft-col a:hover { color:var(--on-dark-100); }
+.ft-bottom {
+  border-top:1px solid rgba(255,255,255,0.06); padding-top:18px;
+  display:flex; justify-content:space-between; align-items:center; font-size:12px;
+}
+.ft-bottom a { color:var(--on-dark-25); }
+.ft-bottom a:hover { color:var(--on-dark-100); }
+
+/* ── ANIMATIONS ── */
+.fade-in { opacity:0; transform:translateY(14px); transition:opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .nav-toggle { display:block; }
+  .hero-inner { grid-template-columns:1fr; padding:44px 20px; }
+  .hero-sidebar { display:none; }
+  .main { grid-template-columns:1fr; padding:28px 16px; }
+  .articles-grid { grid-template-columns:1fr; }
+  .card.featured { grid-template-columns:1fr; }
+  .srv-grid { grid-template-columns:1fr; }
+  .ft-grid { grid-template-columns:1fr 1fr; gap:22px; }
+  .nl-strip-form { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  📬 Newsletter semanal de finanzas para latinos en EE.UU. — <a href="#newsletter">Suscríbete gratis →</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-text">BlogFinanzas</span>
+      <div class="logo-rule"></div>
+      <span class="logo-sub">Finanzas para latinos · Est. 2008</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Ahorros</a></li>
+      <li><a href="#">Inversiones</a></li>
+      <li><a href="#">Crédito</a></li>
+      <li><a href="#">Negocios</a></li>
+      <li><a href="#">Retiro</a></li>
+      <li><a href="#servicios" class="nav-cta">Coaching</a></li>
+    </ul>
+    <div class="nav-toggle">☰</div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Artículo destacado · Inversiones</div>
+      <h1 class="hero-title">Los muertos ganan: lo que una conversación me enseñó sobre el <em>miedo</em> y el mercado</h1>
+      <p class="hero-excerpt">Hace unas semanas, tuve una de las conversaciones más honestas de mi carrera. No fue en una sala de conferencias — fue con alguien que había hecho exactamente lo que siempre les digo que no hagan.</p>
+      <div class="hero-meta">
+        <span>Joan Ferreira</span><span class="dot">·</span>
+        <span>9 min lectura</span><span class="dot">·</span>
+        <span>Mayo 2026</span>
+      </div>
+      <a href="article.html" class="btn-red">Leer artículo</a>
+      <a href="#articulos" class="btn-outline">Ver todo</a>
+    </div>
+    <div class="hero-sidebar">
+      <a href="#" class="hero-sidebar-item">
+        <div class="s-tag">Crédito · Tendencias</div>
+        <div class="s-title">BPNL — El auge silencioso del "Compra Ahora, Paga Después"</div>
+        <div class="s-meta">Jun 6 · 8 min</div>
+      </a>
+      <a href="#" class="hero-sidebar-item">
+        <div class="s-tag">Finanzas personales</div>
+        <div class="s-title">El arte de hacer menos y vivir más: finanzas con paz mental</div>
+        <div class="s-meta">Jun 2 · 6 min</div>
+      </a>
+      <a href="#" class="hero-sidebar-item">
+        <div class="s-tag">Impuestos · Alerta</div>
+        <div class="s-title">Nuevo impuesto del 5% a las remesas: cómo afectará a los migrantes</div>
+        <div class="s-meta">May 22 · 5 min</div>
+      </a>
+      <a href="#" class="hero-sidebar-item">
+        <div class="s-tag">Retiro</div>
+        <div class="s-title">401k, IRA, Roth: cuál escoger si eres latino en EE.UU.</div>
+        <div class="s-meta">May 10 · 7 min</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><span class="t-label">S&P 500</span> 5,127 ▲ +0.8%</span>
+    <span><span class="t-label">Tasa 30yr</span> 6.87%</span>
+    <span><span class="t-label">USD/DOP</span> 59.4</span>
+    <span><span class="t-label">Inflación</span> 3.2% anual</span>
+    <span><span class="t-label">Fed Rate</span> 5.25–5.50%</span>
+    <span><span class="t-label">Desempleo</span> 3.9%</span>
+    <span><span class="t-label">Bitcoin</span> $62,400 ▲ +2.1%</span>
+    <span><span class="t-label">S&P 500</span> 5,127 ▲ +0.8%</span>
+    <span><span class="t-label">Tasa 30yr</span> 6.87%</span>
+    <span><span class="t-label">USD/DOP</span> 59.4</span>
+    <span><span class="t-label">Inflación</span> 3.2% anual</span>
+    <span><span class="t-label">Fed Rate</span> 5.25–5.50%</span>
+    <span><span class="t-label">Desempleo</span> 3.9%</span>
+    <span><span class="t-label">Bitcoin</span> $62,400 ▲ +2.1%</span>
+  </div>
+</div>
+
+<div class="main" id="articulos">
+  <main>
+    <div class="cats">
+      <a href="#" class="cat active">Todo</a>
+      <a href="#" class="cat">Ahorros</a>
+      <a href="#" class="cat">Inversiones</a>
+      <a href="#" class="cat">Crédito</a>
+      <a href="#" class="cat">Negocios</a>
+      <a href="#" class="cat">Hogar</a>
+      <a href="#" class="cat">Retiro</a>
+      <a href="#" class="cat">Impuestos</a>
+      <a href="#" class="cat">Remesas</a>
+    </div>
+
+    <div class="sec-label">Artículos recientes</div>
+
+    <div class="articles-grid">
+      <a href="article.html" class="card featured fade-in">
+        <div class="card-img ci-1">💳</div>
+        <div class="card-body">
+          <div class="card-tag">Crédito · Destacado</div>
+          <h2 class="card-title">Cómo construir crédito desde cero siendo inmigrante en los Estados Unidos</h2>
+          <p class="card-excerpt">El sistema de crédito americano puede parecer un laberinto. Pero hay un camino probado, y más latinos de lo que piensas lo han recorrido con éxito.</p>
+          <div class="card-meta"><span class="author">Joan Ferreira</span><span>·</span><span>12 min</span><span>·</span><span>Abr 2026</span></div>
+          <span class="read-more">Leer artículo →</span>
+        </div>
+      </a>
+      <a href="#" class="card fade-in">
+        <div class="card-img ci-2">📈</div>
+        <div class="card-body">
+          <div class="card-tag">Inversiones</div>
+          <h2 class="card-title">De cero a millonario: las estrategias silenciosas que construyen fortunas reales</h2>
+          <div class="card-meta"><span class="author">Joan Ferreira</span><span>·</span><span>7 min</span></div>
+          <span class="read-more">Leer →</span>
+        </div>
+      </a>
+      <a href="#" class="card fade-in">
+        <div class="card-img ci-3">🏠</div>
+        <div class="card-body">
+          <div class="card-tag">Hogar</div>
+          <h2 class="card-title">Cómo comprar tu primera casa siendo inmigrante en los Estados Unidos</h2>
+          <div class="card-meta"><span class="author">Joan Ferreira</span><span>·</span><span>10 min</span></div>
+          <span class="read-more">Leer →</span>
+        </div>
+      </a>
+      <a href="#" class="card fade-in">
+        <div class="card-img ci-4">🏦</div>
+        <div class="card-body">
+          <div class="card-tag">Retiro</div>
+          <h2 class="card-title">401k, IRA, Roth: la guía definitiva para latinos que trabajan en EE.UU.</h2>
+          <div class="card-meta"><span class="author">Joan Ferreira</span><span>·</span><span>8 min</span></div>
+          <span class="read-more">Leer →</span>
+        </div>
+      </a>
+      <a href="#" class="card fade-in">
+        <div class="card-img ci-5">💼</div>
+        <div class="card-body">
+          <div class="card-tag">Negocios</div>
+          <h2 class="card-title">Cómo abrir tu negocio en EE.UU. sin perder tus ahorros en el intento</h2>
+          <div class="card-meta"><span class="author">Joan Ferreira</span><span>·</span><span>9 min</span></div>
+          <span class="read-more">Leer →</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="text-align:center;margin-top:8px;">
+      <a href="#" class="btn-red">Ver todos los artículos →</a>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="s-card">
+      <div class="joan-banner"></div>
+      <div class="joan-body">
+        <div class="joan-av" style="overflow:hidden;padding:0;"><img src="joan-photo.jpg" alt="Joan Ferreira" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="joan-name">Joan Ferreira</div>
+        <div class="joan-role">MBA · Private Equity · Educador financiero</div>
+        <p class="joan-bio">Inmigrante dominicano. Llegué a los 13 años sin nada. Hoy trabajo en Private Equity y llevo casi 20 años enseñando finanzas a nuestra comunidad.</p>
+        <div class="joan-links">
+          <a href="#" class="joan-link">Sobre mí</a>
+          <a href="#servicios" class="joan-link">Coaching</a>
+          <a href="#" class="joan-link">Conferencias</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-card-head">📬 Newsletter semanal</div>
+      <div class="s-card-body">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:13px;line-height:1.6;">Finanzas sin filtro, directo a tu correo. Sin spam. Sin excusas.</p>
+        <div class="nl-form">
+          <input type="email" placeholder="tu@correo.com">
+          <button>Suscribirme gratis</button>
+        </div>
+        <p class="nl-note">+5,000 latinos ya reciben el newsletter</p>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-card-head">✦ Trabaja con Joan</div>
+      <div class="s-card-body">
+        <div class="srv-item">
+          <div class="srv-ico">🎯</div>
+          <div><div class="srv-title">Coaching financiero</div><div class="srv-desc">Sesiones personalizadas para ordenar tus finanzas</div></div>
+          <span class="srv-arrow">→</span>
+        </div>
+        <div class="srv-item">
+          <div class="srv-ico">🎤</div>
+          <div><div class="srv-title">Conferencias</div><div class="srv-desc">Para empresas, universidades y comunidades</div></div>
+          <span class="srv-arrow">→</span>
+        </div>
+        <div class="srv-item">
+          <div class="srv-ico">📣</div>
+          <div><div class="srv-title">Publicidad</div><div class="srv-desc">Llega a la comunidad latina con tu marca</div></div>
+          <span class="srv-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-card-head">🔥 Lo más leído</div>
+      <div class="s-card-body">
+        <a href="#" class="pop-item"><div class="pop-num">01</div><div><div class="pop-title">Cómo construir crédito desde cero siendo inmigrante</div><div class="pop-meta">24k lecturas</div></div></a>
+        <a href="#" class="pop-item"><div class="pop-num">02</div><div><div class="pop-title">401k vs Roth IRA: cuál te conviene más</div><div class="pop-meta">18k lecturas</div></div></a>
+        <a href="#" class="pop-item"><div class="pop-num">03</div><div><div class="pop-title">Los muertos ganan: el miedo al mercado</div><div class="pop-meta">15k lecturas</div></div></a>
+        <a href="#" class="pop-item"><div class="pop-num">04</div><div><div class="pop-title">Cómo enviar remesas sin perder dinero</div><div class="pop-meta">12k lecturas</div></div></a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="srv-strip" id="servicios">
+  <div class="srv-strip-inner">
+    <div class="srv-header">
+      <div class="srv-eyebrow">Trabaja con Joan</div>
+      <h2 class="srv-h2">Más allá del blog</h2>
+      <p class="srv-sub">Porque a veces leer no es suficiente — a veces necesitas a alguien que te guíe.</p>
+    </div>
+    <div class="srv-grid">
+      <a href="#" class="srv-card"><div class="srv-card-ico">🎯</div><div class="srv-card-title">Coaching financiero</div><p class="srv-card-desc">Sesiones personalizadas para ordenar tus finanzas, eliminar deudas y construir un plan real para tu familia.</p><span class="srv-card-btn">Agendar sesión →</span></a>
+      <a href="#" class="srv-card"><div class="srv-card-ico">🎤</div><div class="srv-card-title">Conferencias</div><p class="srv-card-desc">Charlas para universidades, corporaciones y organizaciones comunitarias. El mensaje que tu audiencia necesita.</p><span class="srv-card-btn">Contratarme →</span></a>
+      <a href="#" class="srv-card"><div class="srv-card-ico">📣</div><div class="srv-card-title">Publicidad y alianzas</div><p class="srv-card-desc">Conecta tu marca con la comunidad latina de EE.UU. a través de contenido auténtico y de confianza.</p><span class="srv-card-btn">Ver opciones →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="nl-strip" id="newsletter">
+  <div class="nl-strip-inner">
+    <h2>Finanzas sin filtro</h2>
+    <p>Cada semana: una historia real, una lección de dinero, una acción que puedes tomar hoy. En español. Sin jerga. Sin rodeos.</p>
+    <div class="nl-strip-form">
+      <input type="email" placeholder="tu@correo.com">
+      <button>Suscribirme</button>
+    </div>
+    <p class="nl-note2">Sin spam. Puedes cancelar cuando quieras.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div>
+        <a href="/" class="ft-logo">
+          <span class="ft-logo-text">BlogFinanzas</span>
+          <div class="ft-logo-rule"></div>
+          <span class="ft-logo-sub">Finanzas para latinos · Est. 2008</span>
+        </a>
+        <p class="ft-about">Finanzas personales para la comunidad latina en los Estados Unidos. Fundado en 2008 por Joan Ferreira — inmigrante dominicano, MBA, y eterno creyente de que el conocimiento financiero cambia vidas.</p>
+        <div class="ft-social">
+          <a href="#">in</a><a href="#">tw</a><a href="#">ig</a><a href="#">yt</a>
+        </div>
+      </div>
+      <div class="ft-col"><h4>Temas</h4><ul><li><a href="#">Ahorros</a></li><li><a href="#">Inversiones</a></li><li><a href="#">Crédito</a></li><li><a href="#">Negocios</a></li><li><a href="#">Retiro</a></li><li><a href="#">Impuestos</a></li></ul></div>
+      <div class="ft-col"><h4>Joan</h4><ul><li><a href="#">Sobre mí</a></li><li><a href="#">Coaching</a></li><li><a href="#">Conferencias</a></li><li><a href="#">Publicidad</a></li><li><a href="#">Contacto</a></li></ul></div>
+      <div class="ft-col"><h4>Legal</h4><ul><li><a href="#">Privacidad</a></li><li><a href="#">Términos</a></li><li><a href="#">Disclaimer</a></li><li><a href="#">English</a></li></ul></div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 BlogFinanzas · Joan Ferreira · Todos los derechos reservados</span>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Volver arriba</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+  c.classList.add('active');
+}));
+document.querySelector('.nav-toggle').addEventListener('click', () => {
+  const l = document.querySelector('.nav-links');
+  const open = l.style.display === 'flex';
+  l.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#1B2A3B;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,0.1);box-shadow:0 8px 20px rgba(0,0,0,0.3);z-index:99;';
+});
+</script>
+</body>
+</html>
